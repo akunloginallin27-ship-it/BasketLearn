@@ -1560,7 +1560,7 @@ function glNeed(){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function
     <!-- Pilihan Proyek Selector -->
     <div class="info-card" style="background:rgba(255,107,43,0.06);border-color:rgba(255,107,43,0.2);margin-bottom:6px;">
       <h3>📋 Deskripsi Tantangan</h3>
-      <p>Berkelompok <strong>2–4 orang</strong>, pilih <strong>salah satu</strong> dari dua tantangan berikut, lalu tampilkan hasilnya di kelas sesuai jadwal dari guru.</p>
+      <p>Pilih salah satu tantangan berikut. <strong>Pilihan 1</strong> dikerjakan secara individu melalui tes keterampilan menggunakan kamera, sedangkan <strong>Pilihan 2</strong> dikerjakan secara berkelompok (2–4 orang) melalui permainan modifikasi.</p>
     </div>
 
     <!-- Pilihan Toggle -->
@@ -1577,12 +1577,29 @@ function glNeed(){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function
       </div>
     </div>
 
-    <!-- ── PILIHAN 1: VIDEO ── -->
+    <!-- ── PILIHAN 1: TES KETERAMPILAN INDIVIDU ── -->
     <div id="panel-p1">
+      <div class="info-card" style="background:rgba(255,107,43,0.06);border-color:rgba(255,107,43,0.3);margin-bottom:12px;">
+        <h3>📷 Pilihan 1: Tes Keterampilan Dribbling Individu</h3>
+        <p>Lakukan tes <strong>low dribbling selama 30 detik</strong> menggunakan kamera. Setelah tes selesai, perhatikan hasil analisis dan umpan balik untuk mengetahui bagian gerakan yang perlu diperbaiki.</p>
+      </div>
+
+      <div class="info-card" style="margin-bottom:12px;">
+        <h3>📝 Petunjuk Singkat</h3>
+        <ol style="padding-left:20px;margin:8px 0 0;">
+          <li>Siapkan bola basket dan tempat latihan yang aman.</li>
+          <li>Letakkan kamera pada posisi diagonal agar tubuh dan bola terlihat.</li>
+          <li>Aktifkan kamera, lalu mulai tes setelah posisi siap.</li>
+          <li>Lakukan low dribbling selama 30 detik.</li>
+          <li>Lihat hasil analisis dan baca umpan balik yang diberikan.</li>
+        </ol>
+        <p style="font-size:12px;color:#66756e;margin-top:9px;">Tes dilakukan oleh setiap siswa secara individu, bukan diwakili oleh satu anggota kelompok.</p>
+      </div>
+
       <details class="dribble-tool">
         <summary>
-          <span>📷 Tes Analisis Low Dribbling</span>
-          <small>Buka kamera dan mulai tes 30 detik</small>
+          <span>📷 Buka Tes Keterampilan</span>
+          <small>Gunakan kamera untuk menganalisis low dribbling selama 30 detik</small>
         </summary>
       <section id="dribble-analyzer" aria-label="Tes Analisis Gerakan Low Dribbling">
         <style>
@@ -3290,564 +3307,140 @@ window.addEventListener(
 
       </script>
       </details>
-      <style>
-        .dribble-tool {
-          margin: 0 0 14px;
-          border: 1px solid rgba(255,107,43,.28);
-          border-radius: 14px;
-          background: #fff;
-          overflow: hidden;
-        }
-        .dribble-tool > summary {
-          list-style: none;
-          cursor: pointer;
-          padding: 13px 15px;
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-          color: var(--dark, #17402f);
-          font-weight: 700;
-        }
-        .dribble-tool > summary::-webkit-details-marker { display: none; }
-        .dribble-tool > summary::after {
-          content: "＋";
-          float: right;
-          margin-left: auto;
-          margin-top: -23px;
-          color: var(--orange, #ff6b2b);
-          font-size: 20px;
-        }
-        .dribble-tool[open] > summary::after { content: "−"; }
-        .dribble-tool > summary small {
-          color: #66756e;
-          font-size: 11px;
-          font-weight: 400;
-        }
-        .dribble-tool #dribble-analyzer {
-          border-top: 1px solid #edf0ee;
-          padding: 12px;
-          border-radius: 0;
-        }
-        .dribble-tool #dribble-analyzer h1 { font-size: 17px; }
-        .dribble-tool #dribble-analyzer .description { font-size: 12px; margin-bottom: 8px; }
-        .dribble-tool #dribble-analyzer .camera-box { margin-top: 10px; min-height: 190px; }
-        .dribble-tool #dribble-analyzer .metrics-panel { width: 205px; font-size: 10px; }
-        .dribble-tool #dribble-analyzer .note { font-size: 10px; }
-      </style>
 
-      <div class="info-card" style="background:rgba(255,107,43,0.06);border-color:rgba(255,107,43,0.3);margin-bottom:14px;">
-        <h3>🎬 Pilihan 1: Video Latihan Dribbling</h3>
-        <p>Buat <strong>video pendek 2–4 menit</strong> yang menampilkan teknik dribbling bola basket dengan 6 poin konten wajib.</p>
+      <div class="info-card" style="margin-top:12px;background:rgba(245,197,66,0.08);border-color:rgba(190,145,20,0.25);">
+        <h3>ℹ️ Catatan Penggunaan</h3>
+        <p>Hasil kamera merupakan analisis otomatis awal untuk membantu latihan. Pastikan tubuh dan bola terlihat jelas. Jika bola tidak terbaca atau hasil tidak muncul dengan baik, atur kembali posisi kamera dan ulangi tes. Hasil sistem tetap perlu didampingi pengamatan guru.</p>
       </div>
-
-      <div class="section-title">3 Langkah – Pilihan 1</div>
-
-      <div class="fase-card open" onclick="toggleFase(this)"><div class="fase-header"><div class="fase-num">1</div><div class="fase-header-text"><strong>Langkah 1: Siapkan Tantangan</strong><span>Diskusi awal, pembagian peran, isi video, dan jadwal</span></div><span class="fase-chevron">›</span></div><div class="fase-body"><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:0;">
-            <p>Diskusikan bersama kelompokmu:</p>
-            <ul>
-              <li>Kenapa dribbling dianggap teknik paling dasar dalam basket?</li>
-              <li>Apa yang terjadi kalau kita tidak bisa dribbling dengan baik?</li>
-              <li>Kapan sebaiknya dribbling rendah vs dribbling tinggi digunakan?</li>
-            </ul>
-          </div>
-        </div><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:10px;">
-            <h3>🎬 6 Poin Wajib Isi Video</h3>
-            <div id="checklist-isi"></div>
-          </div>
-          <div class="info-card" style="margin-bottom:0;">
-            <h3>👥 Pembagian Peran</h3>
-            <ul>
-              <li>Siapa yang memeragakan teknik dribbling?</li>
-              <li>Siapa yang menjadi narator/pembaca naskah?</li>
-              <li>Siapa yang merekam video?</li>
-              <li>Siapa yang mengedit video?</li>
-            </ul>
-          </div>
-        </div><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:0;">
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--gold);color:#0F2A20;">H0</div>
-              <div class="step-body"><h4>Hari ini (H0 = hari tantangan dimulai, H+1 = sehari setelahnya)</h4><p>Pahami tugas, bagi peran, diskusi konsep video kelompokmu</p></div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--gold);color:#0F2A20;">H+1</div>
-              <div class="step-body"><h4>H+1 s/d H+2</h4><p>Latihan teknik dribbling, tulis naskah narasi video</p></div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--gold);color:#0F2A20;">H+2</div>
-              <div class="step-body"><h4>H+2 s/d H+3</h4><p>Rekam video sesuai panduan (durasi 2–4 menit)</p></div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--red);">H-1</div>
-              <div class="step-body"><h4>Sehari sebelum tampil (H-1)</h4><p>Pastikan video sudah selesai, simpan di HP, siap presentasi!</p></div>
-            </div>
-          </div>
-        </div></div></div>
-<div class="fase-card" onclick="toggleFase(this)"><div class="fase-header"><div class="fase-num">2</div><div class="fase-header-text"><strong>Langkah 2: Latihan &amp; Rekam</strong><span>Pantau kemajuan kelompokmu</span></div><span class="fase-chevron">›</span></div><div class="fase-body"><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:0;">
-            <p>Gunakan checklist ini untuk memantau kemajuan tantanganmu:</p>
-            <div id="checklist-monitoring"></div>
-          </div>
-        </div></div></div>
-<div class="fase-card" onclick="toggleFase(this)"><div class="fase-header"><div class="fase-num">3</div><div class="fase-header-text"><strong>Langkah 3: Tampilkan &amp; Refleksi</strong><span>Presentasi, penilaian, dan refleksi</span></div><span class="fase-chevron">›</span></div><div class="fase-body"><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:10px;">
-            <h3>📺 Cara Presentasi</h3>
-            <ul>
-              <li>Sambungkan HP ke TV/proyektor di kelas</li>
-              <li>Tayangkan video kelompokmu</li>
-              <li>Setelah video selesai, siapkan diri untuk menjawab pertanyaan</li>
-              <li>Berikan komentar konstruktif untuk kelompok lain</li>
-            </ul>
-          </div>
-          <div class="info-card" style="margin-bottom:0;">
-            <h3>📊 Rubrik Penilaian</h3>
-            <p style="margin-bottom:6px;font-size:12px;color:#566860;">Rumus: (Total Skor / 16) × 100 &nbsp;|&nbsp; Berlaku untuk kedua pilihan tantangan</p>
-            <div style="overflow-x:auto;">
-              <table class="rubrik-table">
-                <thead>
-                  <tr><th>Aspek</th><th>Skor 4</th><th>Skor 3</th><th>Skor 2</th><th>Skor 1</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>Teknik dribbling (dalam video)</strong></td><td>Semua 4 tahap teknik benar (stance, pegangan, dorongan, pandangan)</td><td>3 tahap teknik benar</td><td>2 tahap teknik benar</td><td>0–1 tahap teknik benar</td></tr>
-                  <tr><td><strong>Kelengkapan isi (6 poin)</strong></td><td>Semua 6 poin ada</td><td>4–5 poin ada</td><td>2–3 poin ada</td><td>Kurang dari 2 poin</td></tr>
-                  <tr><td><strong>Kerja sama kelompok</strong></td><td>Semua anggota punya peran dan terlibat</td><td>Satu anggota kurang terlibat</td><td>Hanya setengah anggota terlibat</td><td>Dikerjakan 1 orang</td></tr>
-                  <tr><td><strong>Kreativitas penyajian</strong></td><td>≥3 unsur kreatif (misal teks, musik, variasi sudut atau aturan)</td><td>2 unsur kreatif</td><td>1 unsur kreatif</td><td>Tidak ada unsur kreatif</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:0;">
-            <p>Setelah semua kelompok presentasi, refleksikan:</p>
-            <ul>
-              <li>Apa yang paling kamu pelajari dari tantangan ini?</li>
-              <li>Apa kesulitan terbesar yang dihadapi saat berlatih dribbling?</li>
-              <li>Apa yang akan kamu lakukan berbeda jika mengulang tantangan ini?</li>
-              <li>Bagaimana kerjasama dalam kelompokmu berjalan?</li>
-            </ul>
-          </div>
-        </div></div></div>
-
     </div>
-
-
 
 
     <!-- ── PILIHAN 2: GAME MODIFIKASI ── -->
     <div id="panel-p2" style="display:none;">
+
       <div class="info-card" style="background:rgba(245,197,66,0.07);border-color:rgba(245,197,66,0.3);margin-bottom:14px;">
-        <h3 style="color:var(--gold);">🎮 Pilihan 2 – Game Modifikasi Dribbling</h3>
-        <p>Rancang sendiri sebuah <strong>permainan modifikasi</strong> yang melatih teknik dribbling, lalu demonstrasikan langsung di depan kelas. Lebih menantang, lebih kreatif!</p>
+        <h3 style="color:var(--gold);">🎮 Game Modifikasi Dribbling</h3>
+        <p>Pilih salah satu contoh permainan di bawah, atau ubah aturannya sesuai ide kelompokmu. Pastikan permainan tetap melatih keterampilan dribbling bola basket.</p>
       </div>
-      
-<!-- PENYESUAIAN GAME BERDASARKAN JENJANG -->
-<div class="info-card" style="margin-bottom:14px;">
-  <h3>🎓 Penyesuaian Game Berdasarkan Jenjang Pendidikan</h3>
-  <p>Permainan modifikasi dribbling dapat disesuaikan dengan kemampuan dan tahap perkembangan peserta didik pada setiap jenjang pendidikan.</p>
 
-  <div class="servis-type-card" style="margin-bottom:10px;">
-    <div class="servis-type-header" style="background:rgba(0,193,106,0.10);">
-      🟢 SD – Permainan Dasar
-    </div>
-    <div class="servis-type-body">
-      <strong>Contoh: Dribble Freeze</strong>
-      <ul>
-        <li>Siswa melakukan dribbling di tempat dalam area yang telah ditentukan.</li>
-        <li>Ketika guru memberi aba-aba "Freeze", siswa menghentikan gerakan dan mengontrol bola.</li>
-        <li>Permainan dilakukan dengan tempo pelan dan instruksi sederhana.</li>
-      </ul>
-      <p><strong>Aturan:</strong> Setiap siswa menggunakan satu bola. Siswa yang kehilangan kontrol bola mengambilnya kembali dan melanjutkan permainan.</p>
-      <p><strong>Keselamatan:</strong> Berikan jarak antarsiswa, gunakan bola yang sesuai kemampuan, dan hindari gerakan saling bersentuhan.</p>
-    </div>
-  </div>
+      <!-- PILIHAN PERMAINAN BERDASARKAN JENJANG -->
+      <div class="section-title">Pilih Inspirasi Permainan</div>
 
-  <div class="servis-type-card" style="margin-bottom:10px;">
-    <div class="servis-type-header" style="background:rgba(52,152,219,0.10);">
-      🔵 SMP – Permainan Pengembangan
-    </div>
-    <div class="servis-type-body">
-      <strong>Contoh: Dribbling Zig-Zag Race</strong>
-      <ul>
-        <li>Siswa menggiring bola melewati beberapa cone secara zig-zag.</li>
-        <li>Siswa berlatih mengubah arah sambil mempertahankan kontrol bola.</li>
-        <li>Jarak antarrintangan disesuaikan dengan kemampuan siswa.</li>
-      </ul>
-      <p><strong>Aturan:</strong> Pemain memulai secara bergiliran. Jika bola lepas, pemain mengambil bola dan melanjutkan dari posisi terakhir.</p>
-      <p><strong>Keselamatan:</strong> Pastikan lintasan tidak licin, jarak antarlintasan cukup, dan pemain tidak saling mendahului di jalur yang sama.</p>
-    </div>
-  </div>
+      <div class="servis-type-card">
+        <div class="servis-type-header" style="background:rgba(0,193,106,0.10);">
+          🟢 SD — Dribble Freeze
+        </div>
+        <div class="servis-type-body">
+          <p><strong>Tujuan:</strong> Melatih kontrol bola dan koordinasi gerak dasar.</p>
+          <p><strong>Cara bermain:</strong> Siswa melakukan dribbling di tempat. Saat guru memberi aba-aba “Freeze”, siswa berhenti dan mengontrol bola.</p>
+          <p><strong>Penyesuaian:</strong> Gunakan tempo pelan, area yang cukup luas, dan instruksi sederhana.</p>
+        </div>
+      </div>
 
-  <div class="servis-type-card" style="margin-bottom:0;">
-    <div class="servis-type-header" style="background:rgba(155,89,182,0.10);">
-      🟣 SMA – Permainan Variatif dan Menantang
-    </div>
-    <div class="servis-type-body">
-      <strong>Contoh: Dribble Shadow</strong>
-      <ul>
-        <li>Siswa berpasangan. Satu pemain melakukan variasi gerakan dribbling, sedangkan pasangannya mengikuti gerakan tersebut.</li>
-        <li>Gerakan dapat berupa maju, mundur, ke kiri, dan ke kanan.</li>
-        <li>Pemain bergantian peran setelah satu menit.</li>
-      </ul>
-      <p><strong>Aturan:</strong> Kedua pemain melakukan dribbling dengan tetap menjaga jarak aman dan tidak boleh menyentuh tubuh pasangan.</p>
-      <p><strong>Keselamatan:</strong> Gunakan area latihan yang cukup luas, hindari gerakan mendadak yang berisiko bertabrakan, dan sesuaikan kecepatan dengan kemampuan pemain.</p>
-    </div>
-  </div>
-</div>
+      <div class="servis-type-card">
+        <div class="servis-type-header" style="background:rgba(52,152,219,0.10);">
+          🔵 SMP — Dribbling Zig-Zag
+        </div>
+        <div class="servis-type-body">
+          <p><strong>Tujuan:</strong> Melatih kontrol bola dan perubahan arah.</p>
+          <p><strong>Cara bermain:</strong> Siswa menggiring bola melewati beberapa cone yang disusun zig-zag. Pemain bergiliran menyelesaikan lintasan.</p>
+          <p><strong>Penyesuaian:</strong> Atur jarak rintangan sesuai kemampuan siswa.</p>
+        </div>
+      </div>
 
-<!-- PANDUAN KESELAMATAN UMUM -->
-<div class="info-card" style="margin-bottom:14px;background:rgba(0,193,106,0.06);border-color:rgba(0,193,106,0.25);">
-  <h3 style="color:#15803D;">🛡️ Ketentuan Keselamatan Permainan</h3>
-  <ul>
-    <li>Lakukan pemanasan sebelum permainan dimulai.</li>
-    <li>Pastikan lapangan aman, tidak licin, dan bebas dari benda yang mengganggu.</li>
-    <li>Gunakan bola dan alat latihan yang sesuai dengan kemampuan siswa.</li>
-    <li>Hindari mendorong, menarik, atau melakukan kontak fisik yang membahayakan.</li>
-    <li>Hentikan permainan apabila terjadi kondisi yang berpotensi menimbulkan cedera.</li>
-  </ul>
-</div>
+      <div class="servis-type-card" style="margin-bottom:14px;">
+        <div class="servis-type-header" style="background:rgba(155,89,182,0.10);">
+          🟣 SMA — Dribble Shadow
+        </div>
+        <div class="servis-type-body">
+          <p><strong>Tujuan:</strong> Melatih kontrol bola saat bergerak dan merespons perubahan arah.</p>
+          <p><strong>Cara bermain:</strong> Siswa berpasangan. Pemain pertama melakukan gerakan dribbling ke berbagai arah, sedangkan pasangannya mengikuti. Setelah satu menit, tukar peran.</p>
+          <p><strong>Penyesuaian:</strong> Variasikan arah dan kecepatan gerak sesuai kemampuan.</p>
+        </div>
+      </div>
 
-      <div class="section-title">3 Langkah – Pilihan 2</div>
+      <div class="tip-card" style="margin-bottom:14px;">
+        <span style="font-size:22px;flex-shrink:0;">💡</span>
+        <p><strong>Ingat:</strong> Contoh di atas adalah inspirasi. Kelompokmu boleh memilih, memodifikasi, atau membuat permainan sendiri. Tidak perlu membuat permainan dari nol.</p>
+      </div>
 
-      <div class="fase-card open" onclick="toggleFase(this)"><div class="fase-header"><div class="fase-num">1</div><div class="fase-header-text"><strong>Langkah 1: Rancang Game</strong><span>Diskusi awal, konsep, aturan, dan jadwal</span></div><span class="fase-chevron">›</span></div><div class="fase-body"><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:0;">
-            <p>Diskusikan bersama kelompokmu:</p>
-            <ul>
-              <li>Kenapa dribbling dianggap teknik paling dasar dalam basket?</li>
-              <li>Bagaimana caranya membuat latihan dribbling terasa seru dan tidak membosankan?</li>
-              <li>Permainan apa yang bisa kalian bayangkan untuk melatih dribbling secara menyenangkan?</li>
-            </ul>
+      <!-- ALUR KEGIATAN -->
+      <div class="section-title">Langkah Kegiatan</div>
+
+      <div class="fase-card open">
+        <div class="fase-header" onclick="toggleFase(this.parentElement)">
+          <div class="fase-num">1</div>
+          <div class="fase-header-text">
+            <strong>Pilih dan Rancang Permainan</strong>
+            <span>Tentukan konsep dan aturan sederhana</span>
           </div>
-        </div><div style="margin-bottom:12px">
-          <!-- Contoh inspirasi -->
-          <div class="tip-card" style="margin-bottom:12px;">
-            <span style="font-size:22px;flex-shrink:0;">💡</span>
-            <p><strong>Contoh Inspirasi:</strong> "Dribbling Zig-Zag Race" — pemain dribbling melewati rintangan (cone), yang paling cepat tanpa kehilangan bola menang. Kamu bebas menciptakan permainan apapun, asalkan ada unsur dribblingnya!</p>
+          <span class="fase-chevron">›</span>
+        </div>
+        <div class="fase-body">
+          <p style="font-size:14px;line-height:1.7;color:#374151;margin-bottom:8px;">Diskusikan bersama kelompok, kemudian tentukan:</p>
+          <ul>
+            <li>Nama dan tujuan permainan.</li>
+            <li>Jumlah pemain dan alat yang dibutuhkan.</li>
+            <li>Cara bermain serta aturan menang atau selesai.</li>
+            <li>Bagian permainan yang melatih keterampilan dribbling.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fase-card">
+        <div class="fase-header" onclick="toggleFase(this.parentElement)">
+          <div class="fase-num">2</div>
+          <div class="fase-header-text">
+            <strong>Uji Coba Permainan</strong>
+            <span>Praktikkan dan perbaiki aturan</span>
           </div>
+          <span class="fase-chevron">›</span>
+        </div>
+        <div class="fase-body">
+          <p style="font-size:14px;line-height:1.7;color:#374151;">Coba permainan bersama anggota kelompok. Pastikan semua pemain memahami aturan, mendapat kesempatan berlatih, dan dapat melakukan dribbling dengan aman. Jika aturan sulit diterapkan, sederhanakan kembali.</p>
+        </div>
+      </div>
 
-          <!-- 5 Poin Wajib Game -->
-          <div class="info-card" style="margin-bottom:10px;background:rgba(245,197,66,0.05);border-color:rgba(245,197,66,0.2);">
-            <h3 style="color:var(--gold);">📋 5 Poin Wajib Presentasi Game</h3>
-            <div id="checklist-game"></div>
+      <div class="fase-card">
+        <div class="fase-header" onclick="toggleFase(this.parentElement)">
+          <div class="fase-num">3</div>
+          <div class="fase-header-text">
+            <strong>Demonstrasikan Permainan</strong>
+            <span>Tunjukkan cara bermain di depan kelas</span>
           </div>
+          <span class="fase-chevron">›</span>
+        </div>
+        <div class="fase-body">
+          <ol style="margin-left:18px;">
+            <li style="font-size:14px;line-height:1.7;color:#374151;">Sebutkan nama dan tujuan permainan.</li>
+            <li style="font-size:14px;line-height:1.7;color:#374151;">Jelaskan alat dan aturan bermain.</li>
+            <li style="font-size:14px;line-height:1.7;color:#374151;">Peragakan permainan bersama kelompok.</li>
+            <li style="font-size:14px;line-height:1.7;color:#374151;">Jelaskan keterampilan dribbling yang dilatih.</li>
+          </ol>
+        </div>
+      </div>
 
-          <!-- Panduan Merancang -->
-          <div class="info-card" style="margin-bottom:10px;">
-            <h3>🛠️ Panduan Merancang Permainan</h3>
-            <div class="teknik-step">
-              <div class="step-num" style="background:#9B59B6;">A</div>
-              <div class="step-body">
-                <h4>Nama & Konsep</h4>
-                <p>Beri nama permainan yang menarik dan jelaskan ide dasarnya. Misal: "Dribble Tag", "Cone Slalom Race", "Dribble Freeze", dll.</p>
-              </div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:#9B59B6;">B</div>
-              <div class="step-body">
-                <h4>Alat yang Dibutuhkan</h4>
-                <p>Sebutkan alat yang diperlukan. Gunakan yang tersedia di sekolah: bola basket, cone, tali, kapur, kursi, dan lain-lain.</p>
-              </div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:#9B59B6;">C</div>
-              <div class="step-body">
-                <h4>Aturan Main yang Jelas</h4>
-                <p>Jelaskan: cara bermain, berapa pemain, bagaimana kondisi menang/kalah, apakah ada giliran atau tim.</p>
-              </div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:#9B59B6;">D</div>
-              <div class="step-body">
-                <h4>Keterkaitan dengan Dribbling</h4>
-                <p>Jelaskan secara eksplisit: bagian mana dari permainan ini yang <strong>secara langsung melatih teknik dribbling</strong>? (pegangan bola, posisi tubuh, pandangan mata, dll.)</p>
-              </div>
-            </div>
-            <div class="teknik-step" style="margin-bottom:0;">
-              <div class="step-num" style="background:#9B59B6;">E</div>
-              <div class="step-body">
-                <h4>Demonstrasi Langsung</h4>
-                <p>Mainkan permainannya di depan kelas bersama teman-teman kelompokmu. Kelas juga boleh ikut mencoba!</p>
-              </div>
-            </div>
-          </div>
+      <!-- KESELAMATAN RINGKAS -->
+      <div class="info-card" style="margin-top:14px;background:rgba(0,193,106,0.06);border-color:rgba(0,193,106,0.25);">
+        <h3 style="color:#15803D;">🛡️ Keselamatan</h3>
+        <ul>
+          <li>Lakukan pemanasan sebelum bermain.</li>
+          <li>Pastikan area latihan aman dan tidak licin.</li>
+          <li>Jaga jarak dan hindari kontak fisik yang membahayakan.</li>
+          <li>Hentikan permainan jika ada kondisi yang berisiko menimbulkan cedera.</li>
+        </ul>
+      </div>
 
-          <!-- Inspirasi Contoh Game -->
-          <div class="info-card" style="margin-bottom:0;">
-            <h3>🎲 Ide-Ide Game yang Bisa Dikembangkan</h3>
-            <p style="font-size:12px;color:var(--gray);margin-bottom:12px;">Pilih salah satu, modifikasi, atau gabungkan sesuai kreativitas kelompokmu!</p>
-
-            <!-- Kategori 1: Individual/Relay -->
-            <div style="font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">⚡ Individual / Relay</div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(255,107,43,0.15),transparent);">🏁 Dribbling Zig-Zag Race</div>
-              <div class="servis-type-body">
-                <p>Susun cone membentuk zig-zag. Pemain dribbling melewati cone dari start ke finish. Yang paling cepat tanpa kehilangan bola menang.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> Jika bola lepas, pemain harus kembali ke cone terakhir yang dilewati sebelum melanjutkan — tidak boleh langsung lanjut.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge">Individual/Tim</span>
-                  <span class="servis-badge">Alat: Bola, Cone</span>
-                  <span class="servis-badge" style="background:rgba(0,193,106,0.12);color:#15803D;">Mudah</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(255,107,43,0.15),transparent);">🔄 Dribbling Relay Estafet</div>
-              <div class="servis-type-body">
-                <p>2 tim berlomba. Pemain pertama dribbling ke ujung lapangan dan kembali, lalu operkan bola ke pemain berikutnya. Tim yang semua anggotanya selesai lebih dulu menang.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> Setiap pemain harus melakukan minimal <em>3 dribbling rendah</em> sebelum berbalik arah. Kalau dilanggar, harus ulang dari garis tengah.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge">2 Tim Berlawanan</span>
-                  <span class="servis-badge">Alat: Bola, Cone</span>
-                  <span class="servis-badge" style="background:rgba(0,193,106,0.12);color:#15803D;">Mudah</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Kategori 2: Kompetisi Tim -->
-            <div style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px;">🏆 Kompetisi Antar Tim (1 vs 1 / 2 vs 2)</div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(245,197,66,0.15),transparent);">👑 Dribbling King of the Court</div>
-              <div class="servis-type-body">
-                <p>2 tim berdiri di sisi berlawanan. Satu tim menyerang (dribbling masuk ke zona lawan), satu tim bertahan. Penyerang menang jika berhasil dribbling melewati garis zona lawan tanpa bola direbut.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Penyerang wajib dribbling — tidak boleh berdiri diam. (2) Bertahan hanya boleh mencuri bola, tidak boleh mendorong. (3) Jika bola direbut, tim berganti peran.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(245,197,66,0.15);color:var(--gold);">2 Tim Berlawanan</span>
-                  <span class="servis-badge" style="background:rgba(245,197,66,0.15);color:var(--gold);">Alat: Bola, Kapur/Tali</span>
-                  <span class="servis-badge" style="background:rgba(255,107,43,0.12);color:#C2410C;">Sedang</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(245,197,66,0.15),transparent);">🎯 Dribbling Bom & Jinak</div>
-              <div class="servis-type-body">
-                <p>Lapangan dibagi 2 zona. Tiap tim punya 3–4 bola di zonanya ("bom"). Tujuan: pindahkan semua "bom" ke zona lawan dengan cara dribbling, sementara tim lawan melakukan hal sama.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Wajib dribbling saat membawa bola ke zona lawan. (2) Pemain hanya boleh membawa 1 bola sekaligus. (3) Setelah waktu habis (3 menit), tim dengan bola paling sedikit di zonanya menang.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(245,197,66,0.15);color:var(--gold);">2 Tim Berlawanan</span>
-                  <span class="servis-badge" style="background:rgba(245,197,66,0.15);color:var(--gold);">Alat: 6–8 Bola, Kapur</span>
-                  <span class="servis-badge" style="background:rgba(255,107,43,0.12);color:#C2410C;">Sedang</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(245,197,66,0.15),transparent);">🔐 Dribble & Protect (Jaga Bola)</div>
-              <div class="servis-type-body">
-                <p>Semua pemain punya bola masing-masing dalam area terbatas. Sambil dribbling, pemain berusaha tidak keluar area dan tidak bertabrakan. Area dipersempit tiap 30 detik. Yang bolanya lepas, keluar area, atau berhenti dribbling gugur. Pemain terakhir menang.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Tidak boleh berhenti dribbling — jika berhenti otomatis gugur. (2) Dilarang menyentuh bola atau badan lawan. (3) Makin sempit area, dribbling makin rendah dan pelan.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(245,197,66,0.15);color:var(--gold);">Semua Lawan Semua</span>
-                  <span class="servis-badge" style="background:rgba(245,197,66,0.15);color:var(--gold);">Alat: Bola (tiap orang 1)</span>
-                  <span class="servis-badge" style="background:rgba(255,107,43,0.12);color:#C2410C;">Sedang</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Kategori 3: Tantangan & Kreativitas -->
-            <div style="font-size:11px;font-weight:700;color:#C39BD3;text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px;">🎨 Tantangan & Kreativitas</div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(155,89,182,0.2),transparent);">🧊 Dribble Freeze</div>
-              <div class="servis-type-body">
-                <p>Semua pemain dribbling bebas dalam area. Ketika wasit berteriak "FREEZE!" semua harus berhenti. Siapa yang kehilangan bola atau masih bergerak, keluar.</p>
-                <p style="margin-top:6px;"><strong>Variasi seru:</strong> Tambahkan perintah seperti "TANGAN KIRI!" — semua harus langsung ganti dribbling dengan tangan kiri. Yang gagal ganti dalam 3 detik, keluar.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(155,89,182,0.15);color:#C39BD3;">Individual</span>
-                  <span class="servis-badge" style="background:rgba(155,89,182,0.15);color:#C39BD3;">Alat: Bola</span>
-                  <span class="servis-badge" style="background:rgba(0,193,106,0.12);color:#15803D;">Mudah</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(155,89,182,0.2),transparent);">🏷️ Dribble Tag (Kejar-kejaran)</div>
-              <div class="servis-type-body">
-                <p>1 pemain jadi pengejar (tanpa bola). Pemain lain dribbling sambil menghindari disentuh. Yang tersentuh, ganti jadi pengejar.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Semua pemain wajib dribbling terus — tidak boleh berdiri diam. (2) Tidak boleh keluar area. (3) Jika bola lepas saat dikejar, pemain tersebut langsung ganti jadi pengejar.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(155,89,182,0.15);color:#C39BD3;">Individual</span>
-                  <span class="servis-badge" style="background:rgba(155,89,182,0.15);color:#C39BD3;">Alat: Bola</span>
-                  <span class="servis-badge" style="background:rgba(0,193,106,0.12);color:#15803D;">Mudah</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:0;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(155,89,182,0.2),transparent);">🎵 Dribbling Musical Chairs</div>
-              <div class="servis-type-body">
-                <p>Kursi/cone disusun seperti permainan kursi musik. Semua pemain dribbling mengelilingi kursi. Ketika musik berhenti, semua bergerak menyentuh satu kursi/cone terdekat tanpa mendorong teman. Siapa yang tidak kebagian, gugur. Satu kursi diambil tiap ronde.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> Selama bergerak wajib dribbling. Tidak boleh berlari tanpa dribbling. Siapa yang ketahuan tidak dribbling, langsung gugur untuk ronde itu.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(155,89,182,0.15);color:#C39BD3;">Individual/Seru</span>
-                  <span class="servis-badge" style="background:rgba(155,89,182,0.15);color:#C39BD3;">Alat: Bola, Kursi/Cone, Musik</span>
-                  <span class="servis-badge" style="background:rgba(255,71,87,0.12);color:#B91C1C;">Kreatif</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Kategori 4: Hanya Bola -->
-            <div style="font-size:11px;font-weight:700;color:#5DADE2;text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px;">🏀 Hanya Butuh Bola — Tanpa Alat Lain!</div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(93,173,226,0.18),transparent);">👣 Dribble Shadow (Ikuti Gerak)</div>
-              <div class="servis-type-body">
-                <p>Berpasangan (1 vs 1). Satu orang jadi "bayangan" yang harus meniru semua gerakan dribbling pemain depan — ke kiri, kanan, maju, mundur. Setelah 1 menit, ganti peran.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Keduanya wajib dribbling terus selama permainan. (2) Bayangan harus selalu dalam jarak 1–2 langkah. (3) Jika bayangan tertinggal jauh atau bola lepas, pemain depan mendapat poin.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Berpasangan 1 vs 1</span>
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Hanya Bola ✅</span>
-                  <span class="servis-badge" style="background:rgba(0,193,106,0.12);color:#15803D;">Mudah</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(93,173,226,0.18),transparent);">🔢 Dribble Hitung Mundur</div>
-              <div class="servis-type-body">
-                <p>Semua pemain dribbling di tempat. Guru/wasit menyebut angka acak (misal "3!"). Dalam 3 detik, pemain harus membentuk kelompok berjumlah 3 orang sambil tetap dribbling. Yang tidak dapat kelompok atau bolanya lepas, mengulang satu putaran dribbling pelan.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Wajib dribbling terus — tidak boleh berhenti saat mencari kelompok. (2) Tidak boleh mendorong teman. (3) Semakin kecil angka yang disebut, semakin seru!</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Semua Pemain</span>
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Hanya Bola ✅</span>
-                  <span class="servis-badge" style="background:rgba(0,193,106,0.12);color:#15803D;">Mudah</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(93,173,226,0.18),transparent);">🤺 Dribble Battle (1 vs 1 di Kotak Bayangan)</div>
-              <div class="servis-type-body">
-                <p>Dua pemain berhadapan dalam area kecil (bayangkan kotak 3×3 langkah, tanpa perlu ditandai). Keduanya dribbling sambil menjaga bola sendiri tetap terkontrol lebih lama dari lawan.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Wajib dribbling terus — berhenti = kalah otomatis. (2) Dilarang menyentuh bola atau badan lawan. (3) Bola keluar area atau tidak terkontrol dalam 3 detik = kalah ronde. Main best of 3.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">1 vs 1</span>
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Hanya Bola ✅</span>
-                  <span class="servis-badge" style="background:rgba(255,107,43,0.12);color:#C2410C;">Sedang</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(93,173,226,0.18),transparent);">🐍 Dribble Ular Naga</div>
-              <div class="servis-type-body">
-                <p>Semua pemain berbaris sambil dribbling. Pemain paling belakang berlari melewati sisi kiri/kanan barisan untuk jadi "kepala" — sambil tetap dribbling. Setelah sampai di depan, pemain berikutnya giliran.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Seluruh barisan terus dribbling di tempat selama menunggu giliran. (2) Yang sedang berlari ke depan tidak boleh berhenti dribbling. (3) Jika bola lepas saat berlari, harus ambil bola, kembali ke posisi paling belakang, dan mulai lagi.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Tim / Kelompok</span>
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Hanya Bola ✅</span>
-                  <span class="servis-badge" style="background:rgba(255,107,43,0.12);color:#C2410C;">Sedang</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:10px;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(93,173,226,0.18),transparent);">🗣️ Dribble Simon Says</div>
-              <div class="servis-type-body">
-                <p>Seperti "Simon Says" — semua pemain dribbling sambil mendengar perintah. "Simon says: tangan kiri!" → semua ganti. Tapi kalau tanpa "Simon says", yang ikut perintah itu gugur.</p>
-                <p style="margin-top:6px;"><strong>Contoh perintah:</strong> "Simon says: jongkok!", "Simon says: tangan kiri!", "Berhenti!" (jebakan), "Simon says: putar badan!"</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> Wajib dribbling terus sepanjang permainan. Bola lepas = gugur otomatis, terlepas dari apakah perintahnya benar atau salah.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Semua Pemain</span>
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Hanya Bola ✅</span>
-                  <span class="servis-badge" style="background:rgba(255,71,87,0.12);color:#B91C1C;">Seru & Kreatif</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="servis-type-card" style="margin-bottom:0;">
-              <div class="servis-type-header" style="background:linear-gradient(90deg,rgba(93,173,226,0.18),transparent);">🤝 Dribble Tim Kompak (2 vs 2 Tanpa Area)</div>
-              <div class="servis-type-body">
-                <p>2 tim masing-masing 2 orang. Tim A berusaha "mengapit" pemain Tim B (berdiri di kiri-kanan pemain lawan) sambil semua tetap dribbling. Jika berhasil mengapit dalam 5 detik, Tim A dapat poin. Lalu berganti peran.</p>
-                <p style="margin-top:6px;"><strong>Syarat khusus:</strong> (1) Semua 4 pemain wajib dribbling terus. (2) Tidak boleh menyentuh badan lawan. (3) Tim yang diapit boleh lari menghindar — tapi tetap harus dribbling. (4) Bola lepas = tim tersebut kehilangan 1 poin.</p>
-                <div style="margin-top:8px;">
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">2 vs 2</span>
-                  <span class="servis-badge" style="background:rgba(93,173,226,0.15);color:#5DADE2;">Hanya Bola ✅</span>
-                  <span class="servis-badge" style="background:rgba(255,71,87,0.12);color:#B91C1C;">Menantang</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:0;">
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--gold);color:#0F2A20;">H0</div>
-              <div class="step-body"><h4>Hari ini (H0 = hari tantangan dimulai, H+1 = sehari setelahnya)</h4><p>Diskusi konsep game, tentukan nama permainan dan aturan dasarnya</p></div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--gold);color:#0F2A20;">H+1</div>
-              <div class="step-body"><h4>H+1 s/d H+2</h4><p>Coba dan uji coba permainan, sempurnakan aturan, siapkan alat yang dibutuhkan</p></div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--gold);color:#0F2A20;">H+2</div>
-              <div class="step-body"><h4>H+2 s/d H+3</h4><p>Latihan presentasi, pastikan semua anggota bisa menjelaskan dan memimpin permainan</p></div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--red);">H-1</div>
-              <div class="step-body"><h4>Sehari sebelum tampil (H-1)</h4><p>Catat semua detail game (nama, alat, aturan, keterkaitan dribbling), siap presentasi!</p></div>
-            </div>
-          </div>
-        </div></div></div>
-<div class="fase-card" onclick="toggleFase(this)"><div class="fase-header"><div class="fase-num">2</div><div class="fase-header-text"><strong>Langkah 2: Uji Coba &amp; Latihan</strong><span>Pantau persiapan game</span></div><span class="fase-chevron">›</span></div><div class="fase-body"><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:0;">
-            <p>Gunakan checklist ini untuk memantau kemajuan tantanganmu:</p>
-            <div id="checklist-monitoring-game"></div>
-          </div>
-        </div></div></div>
-<div class="fase-card" onclick="toggleFase(this)"><div class="fase-header"><div class="fase-num">3</div><div class="fase-header-text"><strong>Langkah 3: Tampilkan &amp; Refleksi</strong><span>Demo di kelas, penilaian, dan refleksi</span></div><span class="fase-chevron">›</span></div><div class="fase-body"><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:10px;">
-            <h3>🎤 Urutan Presentasi Game</h3>
-            <div class="teknik-step">
-              <div class="step-num" style="background:#3498DB;">1</div>
-              <div class="step-body"><h4>Perkenalan (1 menit)</h4><p>Sebutkan nama kelompok dan nama permainan yang kalian ciptakan.</p></div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:#9B59B6;">2</div>
-              <div class="step-body"><h4>Jelaskan Konsep & Aturan (2 menit)</h4><p>Jelaskan cara bermain, jumlah pemain, kondisi menang/kalah, dan alat yang digunakan.</p></div>
-            </div>
-            <div class="teknik-step">
-              <div class="step-num" style="background:var(--orange);">3</div>
-              <div class="step-body"><h4>Hubungan dengan Dribbling (1 menit)</h4><p>Jelaskan bagian mana dari permainan ini yang secara langsung melatih teknik dribbling yang benar.</p></div>
-            </div>
-            <div class="teknik-step" style="margin-bottom:0;">
-              <div class="step-num" style="background:var(--gold);color:#0F2A20;">4</div>
-              <div class="step-body"><h4>Demonstrasi Langsung (3–5 menit)</h4><p>Mainkan permainannya bersama kelompok di depan kelas. Ajak teman lain untuk ikut mencoba!</p></div>
-            </div>
-          </div>
-          <div class="info-card" style="margin-bottom:0;">
-            <h3>📊 Rubrik Penilaian</h3>
-            <p style="margin-bottom:6px;font-size:12px;color:#566860;">Rumus: (Total Skor / 16) × 100 &nbsp;|&nbsp; Berlaku untuk kedua pilihan tantangan</p>
-            <div style="overflow-x:auto;">
-              <table class="rubrik-table">
-                <thead>
-                  <tr><th>Aspek</th><th>Skor 4</th><th>Skor 3</th><th>Skor 2</th><th>Skor 1</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>Teknik dribbling (dalam game)</strong></td><td>Semua 4 tahap teknik benar (stance, pegangan, dorongan, pandangan)</td><td>3 tahap teknik benar</td><td>2 tahap teknik benar</td><td>0–1 tahap teknik benar</td></tr>
-                  <tr><td><strong>Kelengkapan isi (5 poin game)</strong></td><td>Semua 5 poin terpenuhi</td><td>4 poin ada</td><td>2–3 poin ada</td><td>Kurang dari 2 poin</td></tr>
-                  <tr><td><strong>Kerja sama kelompok</strong></td><td>Semua anggota punya peran dan terlibat</td><td>Satu anggota kurang terlibat</td><td>Hanya setengah anggota terlibat</td><td>Dikerjakan 1 orang</td></tr>
-                  <tr><td><strong>Kreativitas desain game</strong></td><td>≥3 unsur kreatif (misal teks, musik, variasi sudut atau aturan)</td><td>2 unsur kreatif</td><td>1 unsur kreatif</td><td>Tidak ada unsur kreatif</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div><div style="margin-bottom:12px">
-          <div class="info-card" style="margin-bottom:0;">
-            <p>Setelah semua kelompok presentasi, refleksikan:</p>
-            <ul>
-              <li>Apa yang paling kamu pelajari dari merancang permainan ini?</li>
-              <li>Apa kesulitan terbesar saat membuat aturan permainan?</li>
-              <li>Apakah permainan yang kamu ciptakan benar-benar melatih dribbling? Mengapa?</li>
-              <li>Bagaimana kerjasama dalam kelompokmu berjalan?</li>
-            </ul>
-          </div>
-        </div></div></div>
-
+      <!-- KRITERIA PENILAIAN -->
+      <div class="info-card" style="margin-bottom:14px;">
+        <h3>📊 Hal yang Dinilai</h3>
+        <ul>
+          <li>Ketepatan teknik dribbling saat permainan dilakukan.</li>
+          <li>Kejelasan konsep dan aturan permainan.</li>
+          <li>Kerja sama serta keterlibatan anggota kelompok.</li>
+          <li>Kreativitas dan kesesuaian permainan dengan tujuan latihan dribbling.</li>
+        </ul>
+      </div>
 
     </div><!-- end panel-p2 -->
 
