@@ -770,38 +770,6 @@ body {
 .val.red { color: var(--red); }
 
 
-#screen-rekap { background: var(--navy); }
-.rekap-list { padding: 20px; }
-.rekap-item {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
-  padding: 16px 18px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.rekap-avatar {
-  width: 44px; height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--orange-dark), var(--orange));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 16px;
-}
-.rekap-info { flex: 1; }
-.rekap-name { font-weight: 600; font-size: 15px; color: #1A202C; }
-.rekap-sub { font-size: 12px; color: #64748B; margin-top: 2px; }
-.rekap-score {
-  font-family: 'Syne', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--orange);
-}
 
 
 .bottom-nav {
@@ -1053,32 +1021,6 @@ body {
 .btn-logout-guru:hover { background:rgba(255,71,87,0.18); }
 
 
-.rekap-header-bar {
-  padding:16px 20px 0;
-  display:flex; align-items:center; justify-content:space-between;
-}
-.rekap-my-score {
-  background:rgba(23,64,47,0.06);
-  border:1px solid rgba(23,64,47,0.15);
-  border-radius:14px; padding:14px 18px;
-  margin:0 20px 16px; display:flex; align-items:center; gap:14px;
-}
-.rekap-my-circle {
-  width:54px; height:54px; border-radius:50%;
-  border:3px solid var(--orange);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  flex-shrink:0;
-}
-.rekap-my-val { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:var(--orange); line-height:1; }
-.rekap-my-lbl { font-size:9px; color:var(--gray); margin-top:1px; }
-.rekap-my-info h4 { font-family:'Syne',sans-serif; font-weight:700; font-size:15px; }
-.rekap-my-info p { font-size:12px; color:#64748B; margin-top:2px; }
-.rekap-rank-badge {
-  margin-left:auto; flex-shrink:0;
-  background:rgba(245,197,66,0.15); color:var(--gold);
-  border-radius:12px; padding:4px 12px;
-  font-size:12px; font-weight:700;
-}
 
 
 .kuis-timer {
@@ -3831,9 +3773,6 @@ window.addEventListener(
 <button aria-label="Kuis" class="nav-item" onclick="navTo('kuis',this)">
 <span class="nav-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 4h8M9 3h6v3H9zM7 5H5v16h14V5h-2"></path><path d="m8 12 2 2 5-5M8 17h8"></path></svg></span><span class="nav-label">Kuis</span>
 </button>
-<button aria-label="Rekap" class="nav-item" onclick="navTo('rekap',this)">
-<span class="nav-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 19V5M4 19h17"></path><path d="M8 16v-5M13 16V7M18 16v-8"></path></svg></span><span class="nav-label">Rekap</span>
-</button>
 </nav>
 <div class="watermark" id="watermark">© Nurul Habibah / PJKR 2023 B · v1.4</div>
 <script>
@@ -3848,7 +3787,6 @@ let userAnswers = [];
 let timerInterval = null;
 let timeLeft = 0;
 let guruFilterKelas = 'semua';
-let rekapFilterKelas = 'semua';
 const GURU_PIN = '1234';
 
 function lsGet(key, fallback) {
@@ -4050,7 +3988,6 @@ function doLogin() {
   document.getElementById('hero-kelas').textContent = kelas;
   updateProgress();
   buildChecklists();
-  buildRekap();
   goScreen('screen-home');
   document.getElementById('bottom-nav').classList.add('show');
   document.getElementById('watermark').style.display = 'block';
@@ -4066,7 +4003,7 @@ function goScreen(id) {
   if (el) el.classList.add('active');
   currentScreen = id;
   window.scrollTo(0, 0);
-  const map = {'screen-home':'home','screen-materi':'materi','screen-proyek':'proyek','screen-kuis':'kuis','screen-video':'video','screen-rekap':'rekap'};
+  const map = {'screen-home':'home','screen-materi':'materi','screen-proyek':'proyek','screen-kuis':'kuis','screen-video':'video'};
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   const key = map[id];
   if (key) {
@@ -4078,7 +4015,6 @@ function goScreen(id) {
   const guruScreens = ['screen-guru-login','screen-guru'];
   document.getElementById('bottom-nav').style.display = guruScreens.includes(id) ? 'none' : '';
   
-  if (id === 'screen-rekap') buildRekap();
   if (id === 'screen-guru') buildGuruDashboard();
 }
 
@@ -4087,7 +4023,7 @@ function goBack() { goScreen(prevScreen || 'screen-home'); }
 function navTo(key, el) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
-  const map = {'home':'screen-home','materi':'screen-materi','proyek':'screen-proyek','kuis':'screen-kuis','video':'screen-video','rekap':'screen-rekap'};
+  const map = {'home':'screen-home','materi':'screen-materi','proyek':'screen-proyek','kuis':'screen-kuis','video':'screen-video'};
   goScreen(map[key]);
 }
 
@@ -4335,7 +4271,6 @@ function showResult() {
   const entry = { nama: currentUser.nama, kelas: currentUser.kelas, nilai: val, grade, waktu: new Date().toLocaleString('id-ID') };
   allScores.push(entry);
   lsSet('pjok_basket_scores', allScores);
-  buildRekap();
   markProgress('kuis');
 }
 
@@ -4375,94 +4310,12 @@ function resetKuis() {
   document.getElementById('kuis-start').style.flexDirection = 'column';
 }
 
-// ════════════════════════════════════
-// REKAP SISWA (improved)
-// ════════════════════════════════════
-function buildRekap() {
-  const el = document.getElementById('rekap-list');
-  if (!el) return;
-
-  // My best score
-  const myScores = allScores.filter(s => s.nama === currentUser.nama && s.kelas === currentUser.kelas);
-  const myBest = myScores.length ? myScores.reduce((a,b) => a.nilai>b.nilai?a:b) : null;
-  const myWrap = document.getElementById('rekap-my-score-wrap');
-  if (myWrap && myBest) {
-    myWrap.style.display = 'block';
-    document.getElementById('rekap-my-val').textContent = myBest.nilai;
-    document.getElementById('rekap-my-nama').textContent = currentUser.nama;
-    document.getElementById('rekap-my-kelas').textContent = currentUser.kelas;
-    const g = getGrade(myBest.nilai);
-    document.getElementById('rekap-my-grade').innerHTML = `<span style="color:${getGradeColor(g)}">Grade ${g} – ${getGradeLabel(myBest.nilai)}</span>`;
-    // rank
-    const sorted = getUniqueBestScores().sort((a,b)=>b.nilai-a.nilai);
-    const rank = sorted.findIndex(s=>s.nama===currentUser.nama&&s.kelas===currentUser.kelas)+1;
-    const rankEl = document.getElementById('rekap-my-rank');
-    if (rankEl) rankEl.textContent = rank ? `#${rank}` : '#–';
-  }
-
-  // Build kelas filter chips
-  buildRekapFilterBar();
-
-  // Filter & display
-  renderRekapList();
-}
-
-function getUniqueBestScores() {
-  const map = {};
-  allScores.forEach(s => {
-    if (!map[s.nama+'|'+s.kelas] || s.nilai > map[s.nama+'|'+s.kelas].nilai) map[s.nama+'|'+s.kelas] = s;
-  });
-  return Object.values(map);
-}
-
-function buildRekapFilterBar() {
-  const bar = document.getElementById('rekap-filter-bar');
-  if (!bar) return;
-  const classes = [...new Set(allScores.map(s=>s.kelas))].sort();
-  bar.innerHTML = `<button class="filter-chip ${rekapFilterKelas==='semua'?'active':''}" onclick="filterRekap('semua',this)">Semua</button>` +
-    classes.map(k=>`<button class="filter-chip ${rekapFilterKelas===k?'active':''}" onclick="filterRekap('${k}',this)">${k}</button>`).join('');
-}
-
-function filterRekap(kelas, btn) {
-  rekapFilterKelas = kelas;
-  document.querySelectorAll('#rekap-filter-bar .filter-chip').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  renderRekapList();
-}
-
-function renderRekapList() {
-  const el = document.getElementById('rekap-list');
-  if (!el) return;
-  let data = getUniqueBestScores();
-  if (rekapFilterKelas !== 'semua') data = data.filter(s=>s.kelas===rekapFilterKelas);
-  if (!data.length) {
-    el.innerHTML = `<div class="info-card" style="text-align:center;"><p style="color:var(--gray);">Belum ada nilai kuis.<br>Selesaikan kuis untuk melihat hasil!</p></div>`;
-    return;
-  }
-  const sorted = data.sort((a,b)=>b.nilai-a.nilai);
-  el.innerHTML = sorted.map((s,i) => {
-    const g = getGrade(s.nilai);
-    const isMe = s.nama === currentUser.nama && s.kelas === currentUser.kelas;
-    return `<div class="rekap-item anim" style="animation-delay:${i*0.05}s;${isMe?'border-color:rgba(255,107,43,0.4);background:rgba(255,107,43,0.06);':''}">
-      <div style="width:28px;text-align:center;font-weight:800;font-size:13px;color:${i===0?'var(--gold)':i===1?'#CCC':i===2?'#CD7F32':'var(--gray)'};">${i<3?['🥇','🥈','🥉'][i]:(i+1)}</div>
-      <div class="rekap-avatar">${escH(s.nama[0]||"?").toUpperCase()}</div>
-      <div class="rekap-info">
-        <div class="rekap-name">${escH(s.nama)}${isMe?'<span style="font-size:10px;color:var(--orange);margin-left:6px;">(Kamu)</span>':''}</div>
-        <div class="rekap-sub">${s.kelas} · ${s.waktu}</div>
-      </div>
-      <div>
-        <div class="rekap-score">${s.nilai}</div>
-        <div class="score-pill ${g}" style="margin-top:4px;">${g}</div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
+// Penghapusan data nilai tetap tersedia dari Dashboard Guru.
 function clearRekap() {
   if (!confirm('Hapus semua data nilai? Tindakan ini tidak bisa dibatalkan.')) return;
   allScores = [];
   lsSet('pjok_basket_scores', allScores);
-  buildRekap();
+  if (typeof buildGuruDashboard === 'function') buildGuruDashboard();
 }
 
 // ════════════════════════════════════
@@ -4645,7 +4498,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
   const pi = document.getElementById('guru-pin-input');
   if (pi) pi.addEventListener('keydown', e => { if(e.key==='Enter') doGuruLogin(); });
-  buildRekap();
 });
 
 window.addEventListener('load', function() {
@@ -4798,8 +4650,7 @@ window.guruLogout=logoutToStart;
 <style>
 .topbar-out{border:1px solid #D5DDD7;background:#fff;color:#17402F;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
 .step-num{color:#fff}.option-letter{color:#1A202C}
-.option-btn.selected .option-letter,.option-btn.correct .option-letter,.option-btn.wrong .option-letter{color:#fff}
-.rekap-avatar{color:#fff}.rekap-rank-badge{color:#8A5A00}.menu-badge-new{color:#0F2A20}
+.option-btn.selected .option-letter,.option-btn.correct .option-letter,.option-btn.wrong .option-letter{color:#fff}.rekap-rank-badge{color:#8A5A00}.menu-badge-new{color:#0F2A20}
 .vg-text span{color:#566860}.do-box li,.dont-box li{color:#374151}
 </style>
 <script>
@@ -4823,7 +4674,7 @@ toggleFase=function(card){if(window.event&&window.event.target&&window.event.tar
 </script>
 <style>
 .bottom-nav{grid-template-columns:repeat(5,1fr)}
-.content-area,.home-section,.rekap-list{max-width:880px;margin-left:auto;margin-right:auto;width:100%}
+.content-area,.home-section{max-width:880px;margin-left:auto;margin-right:auto;width:100%}
 #kuis-start,#kuis-result .result-screen{max-width:880px;margin-left:auto;margin-right:auto;width:100%}
 .gd-exp{background:#17402F}
 #kuis-result{flex-direction:column;align-items:center}
@@ -5062,7 +4913,7 @@ function dbTarik(){
   var originalGoScreen = window.goScreen;
   window.goScreen = function(id){
     originalGoScreen.apply(this, arguments);
-    var map = {'screen-materi':'materi','screen-video':'video','screen-proyek':'proyek','screen-kuis':'kuis','screen-rekap':'rekap'};
+    var map = {'screen-materi':'materi','screen-video':'video','screen-proyek':'proyek','screen-kuis':'kuis'};
     document.querySelectorAll('.nav-item').forEach(function(item){
       item.classList.toggle('active', !!(map[id] && item.getAttribute('onclick') && item.getAttribute('onclick').indexOf("'"+map[id]+"'")>-1));
     });
