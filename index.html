@@ -1156,7 +1156,62 @@ button,.menu-card,[onclick]{-webkit-tap-highlight-color:transparent}button:focus
 #screen-proyek .recording-guide-details[open] > summary { border-bottom: 1px solid #e5ece7; }
 #screen-proyek .recording-guide-details #recording-guide { padding: 14px; }
 #screen-proyek .practice-document-link { cursor:pointer; }
-</style></head>
+</style><style>
+
+/* Premium staggered entrance for the public landing dashboard */
+@keyframes blRevealUp {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(3px); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes blRevealSoft {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.gl-nav .gl-logo, .gl-nav .gl-links,
+.gl-copy h1, .gl-copy p.lead, .gl-copy .gl-btns, .gl-card {
+  opacity: 0;
+  animation: blRevealUp .72s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.gl-nav .gl-logo { animation-delay: .08s; }
+.gl-nav .gl-links { animation-delay: .18s; }
+.gl-copy h1 { animation-delay: .28s; }
+.gl-copy p.lead { animation-delay: .43s; }
+.gl-copy .gl-btns { animation-delay: .57s; }
+.gl-card { animation-name: blRevealSoft; animation-delay: .68s; }
+.gl-sec#gl-fitur .gl-eyebrow,
+.gl-sec#gl-fitur h2 { opacity: 0; animation: blRevealUp .65s ease forwards; }
+.gl-sec#gl-fitur .gl-eyebrow { animation-delay: .82s; }
+.gl-sec#gl-fitur h2 { animation-delay: .94s; }
+.gl-svc.bl-reveal-pending { opacity: 0; transform: translateY(18px); }
+.gl-svc.bl-revealed { animation: blRevealSoft .68s cubic-bezier(.2,.75,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .gl-nav .gl-logo, .gl-nav .gl-links, .gl-copy h1, .gl-copy p.lead,
+  .gl-copy .gl-btns, .gl-card, .gl-sec#gl-fitur .gl-eyebrow,
+  .gl-sec#gl-fitur h2, .gl-svc.bl-revealed {
+    animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important;
+  }
+  .gl-svc.bl-reveal-pending { opacity: 1; transform: none; }
+}
+
+</style>
+<style>
+
+/* Staggered reveal for the lower landing-page sections */
+.bl-lower-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  filter: blur(2px);
+}
+.bl-lower-revealed {
+  animation: blRevealUp .68s cubic-bezier(.2,.75,.25,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-lower-reveal-pending { opacity: 1; transform: none; filter: none; }
+  .bl-lower-revealed { animation: none !important; }
+}
+
+</style>
+</head>
 <body>
 
 <div class="screen active" id="screen-login">
@@ -4673,7 +4728,7 @@ var _gs=goScreen;goScreen=function(id){_gs(id);if(id==='screen-materi'){viewedTa
 toggleFase=function(card){if(window.event&&window.event.target&&window.event.target.closest('.fase-body'))return;card.classList.toggle('open')};
 </script>
 <style>
-.bottom-nav{grid-template-columns:repeat(5,1fr)}
+.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
 .content-area,.home-section{max-width:880px;margin-left:auto;margin-right:auto;width:100%}
 #kuis-start,#kuis-result .result-screen{max-width:880px;margin-left:auto;margin-right:auto;width:100%}
 .gd-exp{background:#17402F}
@@ -4845,7 +4900,7 @@ function dbTarik(){
 #screen-materi .tab-content.active>.info-card:nth-child(3){animation:blCardIn .45s .16s both}
 #screen-materi .tab-content.active>.info-card:nth-child(4){animation:blCardIn .45s .22s both}
 #screen-materi .tab-content.active>.info-card:nth-child(n+5){animation:blCardIn .45s .26s both}
-.bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important;height:76px;padding:7px 16px max(7px,env(safe-area-inset-bottom))!important;display:none;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center;gap:4px;background:rgba(255,255,255,.96)!important;border:0!important;border-top:1px solid rgba(218,230,220,.95)!important;border-radius:20px 20px 0 0!important;box-shadow:0 -8px 30px rgba(16,42,28,.09)!important;backdrop-filter:blur(22px);z-index:300}
+.bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important;height:76px;padding:7px 16px max(7px,env(safe-area-inset-bottom))!important;display:none;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center;gap:4px;background:rgba(255,255,255,.96)!important;border:0!important;border-top:1px solid rgba(218,230,220,.95)!important;border-radius:20px 20px 0 0!important;box-shadow:0 -8px 30px rgba(16,42,28,.09)!important;backdrop-filter:blur(22px);z-index:300}
 .bottom-nav.show{display:grid}
 .bottom-nav .nav-item{position:relative;min-width:0;height:56px;padding:6px 3px!important;gap:4px!important;border:0!important;border-radius:16px!important;color:#87948B!important;background:transparent!important;display:flex;align-items:center;justify-content:center;transition:background .22s ease,color .22s ease,transform .22s ease}
 .bottom-nav .nav-icon{width:28px;height:26px;display:grid;place-items:center;font-size:0!important}
@@ -4939,7 +4994,98 @@ function dbTarik(){
  #screen-materi .materi-sidebar{width:100%;margin-bottom:14px}
  #screen-materi .materi-main .content-area{padding-left:0!important;padding-right:0!important}
 }
+
+/* Semua item navigasi memakai gaya yang seragam; tidak ada tab utama khusus. */
+.bottom-nav .nav-item-main{height:56px!important;margin-top:0!important;background:transparent!important;color:#87948B!important;border:0!important;border-radius:16px!important;box-shadow:none!important}
+.bottom-nav .nav-item-main .nav-icon{background:transparent!important;border-radius:0!important}
+.bottom-nav .nav-item-main .nav-label{color:inherit!important}
+.bottom-nav .nav-item-main.active{height:56px!important;margin-top:0!important;background:#EAF2EC!important;color:#17402F!important;border:0!important;box-shadow:none!important}
+
 </style>
 
+
+<script>
+// Reveal feature cards one by one when the feature section enters view.
+(function () {
+  function initBasketLearnReveal() {
+    const cards = Array.from(document.querySelectorAll('#gl-fitur .gl-svc'));
+    if (!cards.length) return;
+    cards.forEach(card => card.classList.add('bl-reveal-pending'));
+    const revealCards = () => {
+      cards.forEach((card, index) => {
+        window.setTimeout(() => {
+          card.classList.remove('bl-reveal-pending');
+          card.classList.add('bl-revealed');
+        }, index * 180);
+      });
+    };
+    if (!('IntersectionObserver' in window)) { revealCards(); return; }
+    const section = document.querySelector('#gl-fitur');
+    if (!section) { revealCards(); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        revealCards();
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(section);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBasketLearnReveal, { once: true });
+  } else {
+    initBasketLearnReveal();
+  }
+})();
+</script>
+
+<script>
+
+// Reveal the lower landing-page sections progressively as they enter the viewport.
+(function () {
+  function initLowerSectionReveal() {
+    const sections = Array.from(document.querySelectorAll('#gl-tentang, #gl-angka, .gl-foot'));
+    if (!sections.length) return;
+
+    const targets = [];
+    sections.forEach(section => {
+      const children = Array.from(section.children).filter(el => el.nodeType === 1);
+      children.forEach(el => {
+        el.classList.add('bl-lower-reveal-pending');
+        targets.push(el);
+      });
+    });
+    if (!targets.length) return;
+
+    const reveal = target => {
+      target.classList.remove('bl-lower-reveal-pending');
+      target.classList.add('bl-lower-revealed');
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(reveal);
+      return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+          const index = targets.indexOf(target);
+          window.setTimeout(() => reveal(target), Math.max(0, index) * 140);
+          observer.unobserve(target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+
+    targets.forEach(target => observer.observe(target));
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLowerSectionReveal, { once: true });
+  } else {
+    initLowerSectionReveal();
+  }
+})();
+
+</script>
 </body>
 </html>
