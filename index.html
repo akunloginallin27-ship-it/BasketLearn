@@ -3837,20 +3837,22 @@ window.addEventListener(
   </div>
 </div>
 <!-- ══════════════════ BOTTOM NAV ══════════════════ -->
-<nav class="bottom-nav" id="bottom-nav">
-  <button class="nav-item active" onclick="navTo('home',this)">
-    <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+<nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi utama">
+  <button class="nav-item" onclick="navTo('materi',this)" aria-label="Materi">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg></span><span class="nav-label">Materi</span>
   </button>
-  <button class="nav-item" onclick="navTo('materi',this)">
-    <span class="nav-icon">📖</span><span class="nav-label">Materi</span>
+  <button class="nav-item" onclick="navTo('video',this)" aria-label="Video">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="nav-label">Video</span>
   </button>
-  <button class="nav-item" onclick="navTo('proyek',this)">
-    <span class="nav-icon">🎯</span><span class="nav-label">Latihan</span>
+  <button class="nav-item nav-item-main" onclick="navTo('proyek',this)" aria-label="Latihan">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="nav-label">Latihan</span>
   </button>
-  <button class="nav-item" onclick="navTo('kuis',this)">
-    <span class="nav-icon">✏️</span><span class="nav-label">Kuis</span>
+  <button class="nav-item" onclick="navTo('kuis',this)" aria-label="Kuis">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M9 3h6v3H9zM7 5H5v16h14V5h-2"/><path d="m8 12 2 2 5-5M8 17h8"/></svg></span><span class="nav-label">Kuis</span>
   </button>
-  <button class="nav-item" onclick="navTo('video',this)"><span class="nav-icon">🎬</span><span class="nav-label">Video</span></button>
+  <button class="nav-item" onclick="navTo('rekap',this)" aria-label="Rekap">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="M8 16v-5M13 16V7M18 16v-8"/></svg></span><span class="nav-label">Rekap</span>
+  </button>
 </nav>
 
 <div class="watermark" id="watermark">© Nurul Habibah / PJKR 2023 B · v1.4</div>
@@ -4985,5 +4987,76 @@ function dbTarik(){
  t.insertAdjacentHTML('beforebegin','<section class="gd-card" id="gd-db"><h3>Database Nilai <small>Google Sheets</small></h3><p style="font-size:12.5px;color:#566860;margin-bottom:10px">Nilai siswa masuk otomatis ke spreadsheet. Tekan tombol ini untuk memuat semua nilai ke dashboard.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gd-exp" onclick="dbTarik()">Muat nilai dari database</button><button class="gd-exp" style="background:#fff;color:#B91C1C;border:1px solid #B91C1C" onclick="clearRekap()">Hapus data di perangkat ini</button></div><div id="db-msg" style="font-size:12px;margin-top:8px"></div></section>');
 })();
 </script>
+
+<style id="basketlearn-modern-refresh">
+/* Modern BasketLearn refresh: clean editorial learning UI + floating pill navigation */
+:root{--bl-green:#17402F;--bl-deep:#0F2A20;--bl-mint:#EAF2EC;--bl-paper:#F7F8F3;--bl-ink:#17251E;--bl-muted:#68786F;--bl-line:#E1E9E2}
+#screen-materi{background:var(--bl-paper)}
+#screen-materi .topbar{padding:16px clamp(18px,4vw,36px);border:0;background:rgba(247,248,243,.88);backdrop-filter:blur(18px)}
+#screen-materi .topbar>div:nth-child(2){font-size:16px!important;color:var(--bl-green);letter-spacing:-.02em}
+#screen-materi .btn-back{width:38px;height:38px;border-radius:13px;background:#fff;border:1px solid var(--bl-line);font-size:20px;color:var(--bl-green)}
+#screen-materi .materi-hero{position:relative;overflow:hidden;text-align:left;margin:10px auto 0;width:calc(100% - 36px);max-width:880px;padding:clamp(24px,4vw,38px);border-radius:24px;background:radial-gradient(circle at 88% 15%,rgba(245,184,46,.24),transparent 30%),linear-gradient(135deg,#17402F 0%,#245C43 62%,#367454 100%);color:#fff;box-shadow:0 16px 38px rgba(23,64,47,.13)}
+#screen-materi .materi-hero:after{content:'🏀';position:absolute;right:clamp(16px,5vw,54px);bottom:-22px;font-size:clamp(88px,14vw,150px);opacity:.13;transform:rotate(-14deg);pointer-events:none}
+#screen-materi .materi-hero h2{position:relative;z-index:1;font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.15;max-width:520px}
+#screen-materi .materi-hero p{position:relative;z-index:1;color:#D8E8DE;font-size:14px;max-width:460px;line-height:1.65;margin-top:10px}
+#screen-materi .tab-bar{max-width:880px;margin:0 auto;padding:20px 18px 4px;gap:9px}
+#screen-materi .tab-btn{border:1px solid #DDE6DE;background:#fff;color:#64756B;border-radius:13px;padding:10px 16px;font-size:12.5px;font-weight:600;box-shadow:0 2px 8px rgba(20,45,30,.025)}
+#screen-materi .tab-btn.active{background:var(--bl-green);border-color:var(--bl-green);color:#fff;box-shadow:0 7px 16px rgba(23,64,47,.16)}
+#screen-materi .content-area{max-width:880px;padding:16px 18px 112px}
+#screen-materi .info-card,#screen-materi .servis-type-card{border:1px solid var(--bl-line);border-radius:18px;background:#fff;padding:clamp(17px,2.5vw,24px);box-shadow:0 5px 18px rgba(24,48,32,.035);margin-bottom:14px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+#screen-materi .info-card:hover,#screen-materi .servis-type-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(24,48,32,.07);border-color:#C7D8CA}
+#screen-materi .info-card h3,#screen-materi .servis-type-header{color:var(--bl-green);font-size:16px;letter-spacing:-.015em}
+#screen-materi .info-card p,#screen-materi .info-card li{color:#425248;line-height:1.8;font-size:14px}
+#screen-materi .info-card ul{padding-left:20px}
+#screen-materi .teknik-step{background:#F4F8F4;border:1px solid #E4ECE4;border-left:3px solid #4C9A74;border-radius:14px;padding:16px}
+#screen-materi .step-num{background:var(--bl-green);color:#fff}
+#screen-materi .warning-card,#screen-materi .tip-card{border-radius:14px;padding:15px 17px}
+#screen-materi .tab-content.active{animation:blContentIn .42s cubic-bezier(.2,.7,.2,1) both}
+#screen-materi .tab-content.active>.info-card:nth-child(1){animation:blCardIn .45s .04s both}
+#screen-materi .tab-content.active>.info-card:nth-child(2){animation:blCardIn .45s .10s both}
+#screen-materi .tab-content.active>.info-card:nth-child(3){animation:blCardIn .45s .16s both}
+#screen-materi .tab-content.active>.info-card:nth-child(4){animation:blCardIn .45s .22s both}
+#screen-materi .tab-content.active>.info-card:nth-child(n+5){animation:blCardIn .45s .26s both}
+.bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important;height:76px;padding:7px 16px max(7px,env(safe-area-inset-bottom))!important;display:none;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center;gap:4px;background:rgba(255,255,255,.96)!important;border:0!important;border-top:1px solid rgba(218,230,220,.95)!important;border-radius:20px 20px 0 0!important;box-shadow:0 -8px 30px rgba(16,42,28,.09)!important;backdrop-filter:blur(22px);z-index:300}
+.bottom-nav.show{display:grid}
+.bottom-nav .nav-item{position:relative;min-width:0;height:56px;padding:6px 3px!important;gap:4px!important;border:0!important;border-radius:16px!important;color:#87948B!important;background:transparent!important;display:flex;align-items:center;justify-content:center;transition:background .22s ease,color .22s ease,transform .22s ease}
+.bottom-nav .nav-icon{width:28px;height:26px;display:grid;place-items:center;font-size:0!important}
+.bottom-nav .nav-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
+.bottom-nav .nav-label{font-size:10px!important;font-weight:600!important;letter-spacing:.01em;white-space:nowrap}
+.bottom-nav .nav-item.active{background:#EAF2EC!important;color:#17402F!important}
+.bottom-nav .nav-item.active .nav-icon svg{transform:translateY(-1px);stroke-width:2.1}
+.bottom-nav .nav-item-main{height:62px!important;margin-top:-22px!important;background:linear-gradient(145deg,#245C43,#0F2A20)!important;color:#fff!important;border:5px solid var(--bl-paper)!important;border-radius:20px!important;box-shadow:0 8px 18px rgba(15,42,32,.25)!important}
+.bottom-nav .nav-item-main .nav-icon svg{width:24px;height:24px}
+.bottom-nav .nav-item-main .nav-label{color:#fff!important}
+.bottom-nav .nav-item-main.active{background:linear-gradient(145deg,#2E6B4F,#17402F)!important;color:#fff!important}
+.has-bottom-nav{padding-bottom:112px!important}
+.screen.active{animation:blScreenIn .32s ease both}
+@keyframes blScreenIn{from{opacity:.55}to{opacity:1}}
+@keyframes blContentIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blCardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#screen-materi .materi-hero{width:calc(100% - 28px);border-radius:20px;padding:24px 20px}#screen-materi .tab-bar{padding-left:14px;padding-right:14px}#screen-materi .content-area{padding-left:14px;padding-right:14px}.bottom-nav{height:72px!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;border-radius:18px 18px 0 0!important;padding-bottom:max(7px,env(safe-area-inset-bottom))!important}.bottom-nav .nav-label{font-size:9px!important}.bottom-nav .nav-item-main{height:60px!important}}
+@media(prefers-reduced-motion:reduce){.screen.active,#screen-materi .tab-content.active,#screen-materi .tab-content.active>.info-card,.bottom-nav .nav-item,.bottom-nav .nav-icon svg{animation:none!important;transition:none!important}}
+</style>
+<script id="basketlearn-modern-navigation">
+/* Home tetap disimpan sebagai fungsi internal/progress, tetapi bukan menu tersendiri.
+   Setelah login siswa langsung masuk ke materi sebagai inti media pembelajaran. */
+(function(){
+  var originalDoLogin = window.doLogin;
+  window.doLogin = function(){
+    originalDoLogin.apply(this, arguments);
+    if (typeof currentScreen !== 'undefined' && currentScreen === 'screen-home') window.goScreen('screen-materi');
+  };
+  /* Materi menjadi tab awal setelah login; tombol aktif diselaraskan dengan halaman. */
+  var originalGoScreen = window.goScreen;
+  window.goScreen = function(id){
+    originalGoScreen.apply(this, arguments);
+    var map = {'screen-materi':'materi','screen-video':'video','screen-proyek':'proyek','screen-kuis':'kuis','screen-rekap':'rekap'};
+    document.querySelectorAll('.nav-item').forEach(function(item){
+      item.classList.toggle('active', !!(map[id] && item.getAttribute('onclick') && item.getAttribute('onclick').indexOf("'"+map[id]+"'")>-1));
+    });
+  };
+})();
+</script>
+
 </body>
 </html>
